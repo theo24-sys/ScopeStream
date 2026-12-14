@@ -1,0 +1,19 @@
+id: local-training
+name: Local Authorized Training Environment
+authorized: true
+scope:
+  include:
+    - 127.0.0.1
+    - localhost
+  exclude:
+network_policy:
+  mode: local_only
+  allowed_ports:
+    - 3000
+    - 8000
+    - 8080
+  deny_private_networks: false
+  max_requests_per_second: 2.0
+  max_concurrency: 2
+  request_timeout_seconds: 10.0
+active_checks_enabled: false
